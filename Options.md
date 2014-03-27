@@ -2,19 +2,20 @@
 
 * `-m MODE`
 
-    Set the execution mode. You can use following modes.
+    Set the execution mode.
+    You can use following modes:
 
     * `-m inference`
 
-        Perform inference.
+        A mode to perform inference.
 
     * `-m compile_kb`
 
-        Compile knowledge-base.
+        A mode to compile knowledge-base.
 
 * `-l PATH`
 
-    Load a config file.
+    Load a config file.  
     A config file includes command options in each of lines.
 
 * `-p NAME=VALUE`
@@ -22,13 +23,63 @@
     Set a parameter.
     To know available parameters, see this page.
 
-* -f [name] : Set a flag.
-* -v [int] : Set verbosity.
+* `-f NAME`
+
+    Set a flag.
+
+* `-v INT`
+
+    Set verbosity. Available value of verbosity is from 0 to 5.
 
 # Options for inference mode
-* -c [type]=[name] : Set a component into Phillip. Phillip needs following 3 type components.
-    * lhs : Components for making latent hypotheses sets.
-    * ilp : Components for conversion latent hypotheses sets into ILP problems.
-    * sol : Components for solving ILP problems.
-* -k [path] : Set a filename of knowledge-base.
-* -T [int] : Set timeout.
+
+* `-c TYPE=NAME`
+
+    Set a component into Phillip.
+    Phillip needs following 3 type components to perform inference.
+
+    * ` -c lhs=NAME`
+
+        Components for making latent hypotheses sets.
+
+        * `-c lhs=abduction`
+
+            A component for basic abductive inference.
+
+        * `-c lhs=deduction`
+
+            A component for basic deductive inference.
+
+        * `-c lhs=bidirection`
+
+            A component for basic bi-directional inference.
+
+    * `-c ilp=NAME`
+
+        Components for conversion latent hypotheses sets into ILP problems.
+
+    * `-c sol=NAME`
+
+        Components for optimizing ILP problems.
+
+        * `-c sol=gurobi`
+
+            A component to optimize ILP problems with Gurobi optimizer.
+
+        * `-c sol=lpsolve`
+
+            A component to optimize ILP problems with LP-Solve.5.5.
+
+    * `-k PATH`
+
+        Set prefix of path of compiled knowledge-base.
+
+    * `-T INT`
+
+        Set timeout of inference.
+
+# Options for compiling knowledge-base
+
+    * `-k PATH`
+
+        Set prefix of path of compiled knowledge-base.
