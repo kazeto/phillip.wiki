@@ -70,16 +70,16 @@
 
             A component to optimize ILP problems with LP-Solve.5.5.
 
-    * `-k PATH`
+* `-k PATH`
 
-        Set prefix of path of compiled knowledge-base.
+    Set prefix of path of compiled knowledge-base.
 
-    * `-T INT`
+* `-T INT`
 
-        Set timeout of inference.
+    Set timeout of inference.
 
 # Options for compiling knowledge-base
 
-    * `-k PATH`
+* `-k PATH`
 
-        Set prefix of path of compiled knowledge-base.
+    Set prefix of path of compiled knowledge-base.
