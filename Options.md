@@ -14,7 +14,7 @@
     Load a config file.
     A config file includes command options in each of lines.
     `-l PATH` options can be used also in a config file.
-    You can see some example in the directory `<HOME>/conf/*.conf`
+    You can see some example in the directory `<HOME>/conf/`
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
