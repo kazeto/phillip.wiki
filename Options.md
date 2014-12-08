@@ -11,8 +11,10 @@
         A mode to compile knowledge-base.
 
 * `-l PATH` :  
-    Load a config file.  
+    Load a config file.
     A config file includes command options in each of lines.
+    `-l PATH` options can be used also in a config file.
+    You can see some example in the directory `<HOME>/conf/*.conf`
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
@@ -68,3 +70,18 @@
 
 * `-k PATH` :  
     Set prefix of path of compiled knowledge-base.
+
+* `-d NAME`
+    Set the distance-provider for pre-estimation of reachability.
+    You can currently use one of the following.
+
+    * `-d basic` :  
+        The most basic distance-provider, which defines distance of each axiom as fixed number 1.0.
+        Moreover, adding an option formatted in `:d<FLOAT>` to an implication axiom, you can define its distance as the floating point number.  
+        For example, the distance of the following axiom is defined as 3.0.
+        ```
+            (B (name foo) (=> (^ (p x) (q y)) (r x) :d3.0))
+        ```
+
+    * `-d cost` :  
+        The distance-provider which define distance of each axiom as its cost in cost-based abduction.
