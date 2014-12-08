@@ -2,7 +2,7 @@
 
 * `-m MODE` :  
     Set the execution mode.  
-    You can use following modes:
+    You must set one of the following modes:
 
     * `-m inference` :  
         A mode to perform inference.
@@ -11,9 +11,9 @@
         A mode to compile knowledge-base.
 
 * `-l PATH` :  
-    Load a config file.
+    Load a config file.  
     A config file includes command options in each of lines.
-    `-l PATH` options can be used also in a config file.
+    `-l PATH` options can be used also in a config file.  
     You can see some example in the directory `<HOME>/conf/`
 
 * `-p NAME=VALUE` :  
