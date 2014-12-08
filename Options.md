@@ -34,23 +34,26 @@
     * ` -c lhs=NAME` :  
         Components for making latent hypotheses sets.
 
-        * `-c lhs=abduction` :  
-            A component for basic abductive inference.
+        * `-c lhs=depth` :  
+            A component for generation based on Henry-like procedure.
 
-        * `-c lhs=deduction` :  
-            A component for basic deductive inference.
-
-        * `-c lhs=bidirection` :  
-            A component for basic bi-directional inference.
+        * `-c lhs=a*` :  
+            A component for generation based on A* search.
 
     * `-c ilp=NAME` :  
         Components for conversion latent hypotheses sets into ILP problems.
+
+        * `-c ilp=weighted` :  
+            A Component for conversion based on Weighted Abduction.
+
+        * `-c ilp=costed` :  
+            A Component for conversion based on Cost-based Abduction.
 
     * `-c sol=NAME` :  
         Components for optimizing ILP problems.
 
         * `-c sol=gurobi` :  
-            A component to optimize ILP problems with Gurobi optimizer.
+            A component to optimize ILP problems with Gurobi optimizer 5.6.
 
         * `-c sol=lpsolve` :  
             A component to optimize ILP problems with LP-Solve.5.5.
