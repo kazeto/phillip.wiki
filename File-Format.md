@@ -20,8 +20,8 @@ Regarding logical operators, we support conjunction (^) and implication (=>) in 
   
 You can give extra information to each literal or operator by using the prefix ":":  
 
-    ;
-    (=> (^ (car x :0.8) (no-top x :0.4)) (convertible x))
+    ; X kills Y, then Y dies.
+    (=> (^ (kill e1 :0.4) (nsubj e1 x :0.4) (dobj e1 y :0.4)) (^ (die e2) (nsubj e2 y)))
 
 Some score functions offer you to put extra information to each literal or operator. For example, when you use a score function of weighted abduction (`-c ilp=weighted`), you can specify weights of each literal in background axioms by giving extra information to each literal. For more details, see the description of each score function.  
 
