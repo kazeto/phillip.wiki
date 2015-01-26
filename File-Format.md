@@ -1,7 +1,7 @@
 # Input
 Input must be written in S-expressions. Comments are allowed; put semi-colons (;) at the beginning of the line.
   
-If you want to use the following characters in the logical forms, then escape them with backslash (\):  
+If you want to use the following characters in the logical forms, then escape them with backslash (\\):  
 
     ; (semicolon)
     ' (single quotation)
