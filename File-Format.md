@@ -16,8 +16,6 @@ Start arguments with a uppercase letter if you want to use constants. In the fol
     ; John has a car
     (^ (have e1 John y) (car y))
 
-Regarding logical operators, we support conjunction (^) and implication (=>) in the current release. When you write background knowledge, inconsistency operator (|) is also allowed.  
-  
 You can give extra information to each literal or operator by using the prefix ":":  
 
     ; X kills Y, then Y dies.
