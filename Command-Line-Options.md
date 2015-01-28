@@ -14,7 +14,7 @@
     Load a config file.  
     A config file includes command options in each of lines.
     `-l PATH` options can be used also in a config file.  
-    You can see some example in the directory `<PHILLIP>/conf/`
+    You can see some examples in the directory `<PHILLIP>/conf/`
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
@@ -26,12 +26,12 @@
 
 * `-v INT` :  
     Set verbosity.  
-    Available value of verbosity is from 0 to 5.
+    The value of verbosity must be from 0 to 5.
 
 # Options for compiling knowledge-base
 
 * `-k PATH` :  
-    Set prefix of path of compiled knowledge-base.
+    Set the prefix of path of compiled knowledge-base.
 
 * `-d NAME`
     Set the distance-provider for pre-estimation of reachability.
@@ -46,7 +46,12 @@
         ```
 
     * `-d cost` :  
-        The distance-provider which define distance of each axiom as its cost in cost-based abduction.
+        The distance-provider which define distance of each axiom as its cost in cost-based abduction.  
+        In cost-based abduction, the optional parameter of an implication axiom is considered as the cost of the axiom.  
+        For example, the cost of the following axiom is defined as 10.0.
+        ```
+            (B (name foo) (=> (^ (p x) (q y)) (r x) :10.0))
+        ```
 
 # Options for inference mode
 
@@ -82,7 +87,7 @@
             A component to optimize ILP problems with LP-Solve.5.5.
 
 * `-k PATH` :  
-    Set prefix of path of compiled knowledge-base.
+    Set the prefix of path of compiled knowledge-base.
 
 * `-T INT` :  
     Set timeout of inference.
