@@ -18,14 +18,35 @@
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
-    To know available parameters, see this page.
+    To know available parameters, see [Parameters and Flags](https://github.com/kazeto/phillip/wiki/Parameters-and-Flags).
 
 * `-f NAME` :  
-    Set a flag.
+    Set a flag.  
+    To know available flags, see [Parameters and Flags](https://github.com/kazeto/phillip/wiki/Parameters-and-Flags).
 
 * `-v INT` :  
     Set verbosity.  
     Available value of verbosity is from 0 to 5.
+
+# Options for compiling knowledge-base
+
+* `-k PATH` :  
+    Set prefix of path of compiled knowledge-base.
+
+* `-d NAME`
+    Set the distance-provider for pre-estimation of reachability.
+    You can currently use one of the following.
+
+    * `-d basic` :  
+        The most basic distance-provider, which defines distance of each axiom as fixed number 1.0.
+        Moreover, adding an option formatted in `:d<FLOAT>` to an implication axiom, you can define its distance as the floating point number.  
+        For example, the distance of the following axiom is defined as 3.0.
+        ```
+            (B (name foo) (=> (^ (p x) (q y)) (r x) :d3.0))
+        ```
+
+    * `-d cost` :  
+        The distance-provider which define distance of each axiom as its cost in cost-based abduction.
 
 # Options for inference mode
 
@@ -65,23 +86,3 @@
 
 * `-T INT` :  
     Set timeout of inference.
-
-# Options for compiling knowledge-base
-
-* `-k PATH` :  
-    Set prefix of path of compiled knowledge-base.
-
-* `-d NAME`
-    Set the distance-provider for pre-estimation of reachability.
-    You can currently use one of the following.
-
-    * `-d basic` :  
-        The most basic distance-provider, which defines distance of each axiom as fixed number 1.0.
-        Moreover, adding an option formatted in `:d<FLOAT>` to an implication axiom, you can define its distance as the floating point number.  
-        For example, the distance of the following axiom is defined as 3.0.
-        ```
-            (B (name foo) (=> (^ (p x) (q y)) (r x) :d3.0))
-        ```
-
-    * `-d cost` :  
-        The distance-provider which define distance of each axiom as its cost in cost-based abduction.
