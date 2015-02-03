@@ -1,5 +1,8 @@
 # Common options
 
+This article supports Phillip version of `phil.2.51`.  
+`<PHILLIP>` in this article means the directory where Philip is installed.
+
 * `-m MODE` :  
     Set the execution mode.  
     You must choose one among following modes:
@@ -9,6 +12,9 @@
 
     * `-m compile_kb` :  
         A mode to compile knowledge-base.
+
+* `-h` :  
+    Print a simple help.
 
 * `-l PATH` :  
     Load a config file.  
@@ -23,6 +29,9 @@
 * `-f NAME` :  
     Set a flag.  
     To know available flags, see [Parameters and Flags](https://github.com/kazeto/phillip/wiki/Parameters-and-Flags).
+
+* `-t INT` : 
+    Set the number of threads for parallelization.  
 
 * `-v INT` :  
     Set verbosity.  
@@ -41,7 +50,7 @@
         The most basic distance-provider, which defines distance of each axiom as fixed number 1.0.
         Moreover, adding an option formatted in `:d<FLOAT>` to an implication axiom, you can define its distance as the floating point number.  
         For example, the distance of the following axiom is defined as 3.0.
-        ```
+        ```lisp
             (B (name foo) (=> (^ (p x) (q y)) (r x) :d3.0))
         ```
 
@@ -49,9 +58,10 @@
         The distance-provider which define distance of each axiom as its cost in cost-based abduction.  
         In cost-based abduction, the optional parameter of an implication axiom is considered as the cost of the axiom.  
         For example, the cost of the following axiom is defined as 10.0.
-        ```
+        ```lisp
             (B (name foo) (=> (^ (p x) (q y)) (r x) :10.0))
         ```
+
 
 # Options for inference mode
 
