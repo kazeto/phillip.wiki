@@ -1,5 +1,5 @@
-System requirement
-----
+# System requirement
+
 Phillip works under Linux, Mac OS X, or Windows.  
 Before installing Phillip, the following softwares / libraries should be installed.
 
@@ -8,9 +8,9 @@ Before installing Phillip, the following softwares / libraries should be install
 - ILP solver ([Gurobi Optimizer ver.5.X](http://www.gurobi.com/) or [LPSolve 5.5.X](http://lpsolve.sourceforge.net/5.5/))
 
 
-Installation
-----
-### Linux, Max OS X
+# Installation
+
+## Linux, Max OS X
 1. Get a clone of Phillip from Github
     - If you have installed git, execute the command `$ git clone https://github.com/kazeto/phillip.git`.
 2. Move to the directory where Phillip is installed.
@@ -24,6 +24,6 @@ Installation
 5. Execute the command `$ make`. Then Phillip is compiled as `./bin/phil`.
 6. (Optional) Execute the command `$ make test` for a test run.
 
-### Windows
+## Windows
 Under construction...
 
