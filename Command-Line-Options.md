@@ -37,7 +37,7 @@ This article supports Phillip version of `phil.2.51`.
     Set verbosity.  
     The value of verbosity must be from 0 to 5.
 
-# Options for compiling knowledge-base
+# Options for compile_kb
 
 * `-k PATH` :  
     Set the prefix of path of compiled knowledge-base.
@@ -63,7 +63,7 @@ This article supports Phillip version of `phil.2.51`.
         ```
 
 
-# Options for inference mode
+# Options for inference
 
 * `-c TYPE=NAME` :  
     Set a component into Phillip.  
