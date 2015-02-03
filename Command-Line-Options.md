@@ -2,7 +2,7 @@
 
 * `-m MODE` :  
     Set the execution mode.  
-    You must set one of the following modes:
+    You must choose one among following modes:
 
     * `-m inference` :  
         A mode to perform inference.
