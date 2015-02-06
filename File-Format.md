@@ -37,23 +37,35 @@ We give background axioms through the function `=>`:
     ; X kills Y, then Y die.
     (B (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die e2) (nsubj e2 y))))
 
-The `name` function is also allowed:
+The `name` function is also allowed.
+The name is used in an output file and its visualization.
 
     (B (name ax01) (=> (john x) (male x)))
 
-The name is used in an output file and its visualization.
-
-Moreover, you can use the `<=>` function instead of `=>`:
+Moreover, you can use the `<=>` function instead of `=>`.
+Paraphrasal axioms can be applied forward-chaining.
 
     ; motorcycle and motorbike are paraphrasal.
     (B (<=> (motorcycle x) (motorbike)))
 
-Paraphrasal axioms can be applied forward-chaining.
+In axiom, if terms begin with `*`, assuming equality between them is prohibited.
+For in following example, the axiom `ax01` can be applied to `(^ (die e2) (nsubj e3 y))` with assuming `(= e2 e3)`, but the axiom `ax02` cannot:
+
+    (B (name ax01) (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die e2) (nsubj e2 y))))
+    (B (name ax02) (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die *e2) (nsubj *e2 y))))
+
+This function is used to prevent excessive application of backward-chaining.
 
 ### Mutual exclusion
+We give mutual exclusions through the `xor` function:
+
+    (B (xor (cat x) (dog x)))
+
+This example means that `dog` literal and `cat` literal which share a term cannot coexist.
 
 ### Unification postponement
-Unification postponement is the function to restrict excessive unification assumption:
+Unification postponement is the function to prevent excessive unification assumption.
+This is defined through the `unipp` function:
 
     (B (unipp (nsubj * .)))
 
