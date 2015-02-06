@@ -35,9 +35,9 @@ Some score functions offer you to put extra information to each literal or opera
 ### Unification postponement
 Unification postponement is the function to restrict excessive unification assumption:
 
-'''
+```
     (B (unipp (nsubj * .)))
-'''
+```
 
 This example means that it is restricted to assume an unification between literals of `nsubj` (e.g. `(nsubj e1 x)` and `(nsubj e2 y)`) if the latent hypotheses set does not include the equality of second arguments of those literals (e.g. `(= e1 e2)`).
 In other words, this example restrict that `(= e1 e2)` is led by only an unification of `nsubj`.
