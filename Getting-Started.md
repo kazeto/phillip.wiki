@@ -5,7 +5,7 @@ Before installing Phillip, the following softwares / libraries should be install
 
 - C++ compiler supporting C++11
 - Python 2.7
-- ILP solver ([Gurobi Optimizer ver.5.X](http://www.gurobi.com/) or [LPSolve 5.5.X](http://lpsolve.sourceforge.net/5.5/))
+- ILP solver ([Gurobi Optimizer ver.6.0](http://www.gurobi.com/) or [LPSolve 5.5.X](http://lpsolve.sourceforge.net/5.5/))
 
 
 # Installation
