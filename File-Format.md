@@ -24,14 +24,34 @@ You can give extra information to each literal or operator by using the prefix "
 
 Some score functions offer you to put extra information to each literal or operator. For example, when you use a score function of weighted abduction (`-c ilp=weighted`), you can specify weights of each literal in background axioms by giving extra information to each literal. For more details, see the description of each score function.  
 
-# Observation
+## Observation
 
-# Knowledge base file (*.lisp)
+## Knowledge base
 
-## Implication
+### Implication
 
-## Mutual exclusion
+### Mutual exclusion
 
-## Unification postponement
+### Unification postponement
+Unification postponement is the function to restrict excessive unification assumption:
 
-# Configure file (*.conf)
+'''
+    (B (unipp (nsubj * .)))
+'''
+
+This example means that it is restricted to assume an unification between literals of `nsubj` (e.g. `(nsubj e1 x)` and `(nsubj e2 y)`) if the latent hypotheses set does not include the equality of second arguments of those literals (e.g. `(= e1 e2)`).
+In other words, this example restrict that `(= e1 e2)` is led by only an unification of `nsubj`.
+
+In a definition of unification postponement, you can use following three kinds of term, `*`, `+` and `.`. To assume an unification, equality between terms which correspond with `*` and at least N equality between terms which correspond with `+` are needed. N is 1 in default and can be customized via the optional argument.
+
+```
+    (B (unipp (foo + + + :2)))
+```
+
+In this example, to assume an unification between literals of `foo`, at least two equalities between their terms are needed.
+
+
+# Configure file
+
+# Output
+Output is written in XML format.
