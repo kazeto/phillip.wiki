@@ -27,26 +27,42 @@ Some score functions offer you to put extra information to each literal or opera
 ## Observation
 
 ## Knowledge base
+We give background knowledges through the function `B`.
 
 ### Implication
+We give background axioms through the function `=>`:
+
+    ; John is male.
+    (B (=> (john x) (male x)))
+    ; X kills Y, then Y die.
+    (B (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die e2) (nsubj e2 y))))
+
+The `name` function is also allowed:
+
+    (B (name ax01) (=> (john x) (male x)))
+
+The name is used in an output file and its visualization.
+
+Moreover, you can use the `<=>` function instead of `=>`:
+
+    ; motorcycle and motorbike are paraphrasal.
+    (B (<=> (motorcycle x) (motorbike)))
+
+Paraphrasal axioms can be applied forward-chaining.
 
 ### Mutual exclusion
 
 ### Unification postponement
 Unification postponement is the function to restrict excessive unification assumption:
 
-```
     (B (unipp (nsubj * .)))
-```
 
 This example means that it is restricted to assume an unification between literals of `nsubj` (e.g. `(nsubj e1 x)` and `(nsubj e2 y)`) if the latent hypotheses set does not include the equality of second arguments of those literals (e.g. `(= e1 e2)`).
 In other words, this example restrict that `(= e1 e2)` is led by only an unification of `nsubj`.
 
 In a definition of unification postponement, you can use following three kinds of term, `*`, `+` and `.`. To assume an unification, equality between terms which correspond with `*` and at least N equality between terms which correspond with `+` are needed. N is 1 in default and can be customized via the optional argument.
 
-```
     (B (unipp (foo + + + :2)))
-```
 
 In this example, to assume an unification between literals of `foo`, at least two equalities between their terms are needed.
 
