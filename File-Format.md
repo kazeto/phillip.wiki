@@ -56,7 +56,7 @@ When `req` is used, the existence of literals in `req` are checked and written i
     </requirements>
 ```
 
-If `-P` option together `req` function, Phillip infers the best solution which includes the literals given through `req`.
+Moreover, when `-P` option is used, Phillip infers the best solution which includes the literals given through `req`.
 More specifically, `-P` option imposes the very high penalty on the objective function in ILP for not fulfilling the requirements.
 
 ## Knowledge base
