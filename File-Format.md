@@ -24,12 +24,47 @@ You can give extra information to each literal or operator by using the prefix "
 
 Some score functions offer you to put extra information to each literal or operator. For example, when you use a score function of weighted abduction (`-c ilp=weighted`), you can specify weights of each literal in background axioms by giving extra information to each literal. For more details, see the description of each score function.  
 
+
 ## Observation
 
+We give observation through the function `O`.
+Literals in the observation are given through the AND function `^`.
+
+    ; John killed Tom.
+    (O (name obs1) (^ (john x) (tom y) (kill e x y)))
+
+Here, the function `name` is optional and specifies the name of the observation.
+
+For application to some task, you can use the function `req`.
+The arguments of `req` are literals whose existence you want to check. 
+
+    ; John shot Tom and he was arrested.
+    ; required: "he" refers "John".
+    (O (name obs2) (req (= J h))
+       (^ (john J) (tom T) (he h) (shoot e1 J T) (arrest e2 u h)))
+
+In this example, we consider to apply abduction to coreference resolution.
+The correctness of the solution can be evaluated by checking the existence of `(= J h)`.
+
+When `req` is used, the existence of literals in `req` are checked and written in XML output.
+
+```xml
+    <requirements num="1">
+    <requirement satisfied="yes">
+        <or satisfied="yes">(= J h)</or>
+    </requirement>
+    </requirements>
+```
+
+If `-P` option together `req` function, Phillip infers the best solution which includes the literals given through `req`.
+More specifically, `-P` option imposes the very high penalty on the objective function in ILP for not fulfilling the requirements.
+
 ## Knowledge base
+
 We give background knowledges through the function `B`.
 
 ### Implication
+
 We give background axioms through the function `=>`:
 
     ; John is male.
