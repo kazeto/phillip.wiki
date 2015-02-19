@@ -109,7 +109,7 @@ In other words, this example restrict that `(= e1 e2)` is led by only an unifica
 
 In a definition of unification postponement, you can use following three kinds of term, `*`, `+` and `.`. To assume an unification, equality between terms which correspond with `*` and at least N equality between terms which correspond with `+` are needed. N is 1 in default and can be customized via the optional argument.
 
-    (B (unipp (foo + + + :2)))
+    (B (unipp (foo + + +) :2))
 
 In this example, to assume an unification between literals of `foo`, at least two equalities between their terms are needed.
 
