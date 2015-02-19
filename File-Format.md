@@ -81,7 +81,7 @@ Moreover, you can use the `<=>` function instead of `=>`.
 Paraphrasal axioms can be applied forward-chaining.
 
     ; motorcycle and motorbike are paraphrasal.
-    (B (<=> (motorcycle x) (motorbike)))
+    (B (<=> (motorcycle x) (motorbike x)))
 
 In axiom, if terms begin with `*`, assuming equality between them is prohibited.
 For in following example, the axiom `ax01` can be applied to `(^ (die e2) (nsubj e3 y))` with assuming `(= e2 e3)`, but the axiom `ax02` is not applicable:
