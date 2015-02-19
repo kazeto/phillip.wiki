@@ -84,7 +84,7 @@ Paraphrasal axioms can be applied forward-chaining.
     (B (<=> (motorcycle x) (motorbike)))
 
 In axiom, if terms begin with `*`, assuming equality between them is prohibited.
-For in following example, the axiom `ax01` can be applied to `(^ (die e2) (nsubj e3 y))` with assuming `(= e2 e3)`, but the axiom `ax02` cannot:
+For in following example, the axiom `ax01` can be applied to `(^ (die e2) (nsubj e3 y))` with assuming `(= e2 e3)`, but the axiom `ax02` is not applicable:
 
     (B (name ax01) (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die e2) (nsubj e2 y))))
     (B (name ax02) (=> (^ (kill e1) (nsubj e1 x) (dobj e1 y)) (^ (die *e2) (nsubj *e2 y))))
