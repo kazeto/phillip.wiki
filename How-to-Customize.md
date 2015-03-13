@@ -19,6 +19,9 @@ LHS-enumerator is a component to create a LHS from observation.
 ## ILP-converter
 
 ILP-converter is a component to convert a latent hypotheses set into an ILP problem.
+It's input is a latent hypotheses set as `phil::pg::proof_graph_t` and it's output is an ILP problem as `phil::ilp::ilp_problem_t`.
+
+We give an example in `examples/my_ilp/main.cpp`.
 
 ## ILP-solver
 
