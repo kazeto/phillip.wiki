@@ -24,11 +24,11 @@ This article supports Phillip version of `phil.2.51`.
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
-    To know available parameters, see [Parameters and Flags](https://github.com/kazeto/phillip/wiki/Parameters-and-Flags).
+    To know available parameters, see [Parameters and Flags](Parameters-and-Flags.md).
 
 * `-f NAME` :  
     Set a flag.  
-    To know available flags, see [Parameters and Flags](https://github.com/kazeto/phillip/wiki/Parameters-and-Flags).
+    To know available flags, see [Parameters and Flags](Parameters-and-Flags.md).
 
 * `-t INT` : 
     Set the number of threads for parallelization.  
