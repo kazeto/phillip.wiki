@@ -24,11 +24,11 @@ This article supports Phillip version of `phil.2.51`.
 
 * `-p NAME=VALUE` :  
     Set a parameter.  
-    To know available parameters, see [Parameters and Flags](Parameters-and-Flags.md).
+    To know available parameters, see [Parameters and Flags](./Parameters-and-Flags).
 
 * `-f NAME` :  
     Set a flag.  
-    To know available flags, see [Parameters and Flags](Parameters-and-Flags.md).
+    To know available flags, see [Parameters and Flags](./Parameters-and-Flags).
 
 * `-t INT` : 
     Set the number of threads for parallelization.  
