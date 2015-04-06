@@ -31,22 +31,24 @@ This article supports Phillip version of `phil.2.51`.
     To know available flags, see [Parameters and Flags](./Parameters-and-Flags).
 
 * `-t INT` : 
-    Set the number of threads for parallelization.  
+    Set the number of threads for parallelization.
+    The number in default is 1.
 
 * `-v INT` :  
     Set verbosity.  
     The value of verbosity must be from 0 to 5.
+    The value in default is 0.
 
 # Options for compile_kb
 
 * `-k PATH` :  
     Set the prefix of path of compiled knowledge-base.
 
-* `-d NAME`
+* `-c dist=NAME` :  
     Set the distance-provider for pre-estimation of reachability.
     You can currently use one of the following.
 
-    * `-d basic` :  
+    * `-c dist=basic` :  
         The most basic distance-provider, which defines distance of each axiom as fixed number 1.0.
         Moreover, adding an option formatted in `:d<FLOAT>` to an implication axiom, you can define its distance as the floating point number.  
         For example, the distance of the following axiom is defined as 3.0.
@@ -54,13 +56,21 @@ This article supports Phillip version of `phil.2.51`.
             (B (name foo) (=> (^ (p x) (q y)) (r x) :d3.0))
         ```
 
-    * `-d cost` :  
+    * `-c dist=cost` :  
         The distance-provider which define distance of each axiom as its cost in cost-based abduction.  
         In cost-based abduction, the optional parameter of an implication axiom is considered as the cost of the axiom.  
         For example, the cost of the following axiom is defined as 10.0.
         ```lisp
             (B (name foo) (=> (^ (p x) (q y)) (r x) :10.0))
         ```
+
+* `-c tab=NAME` :
+    Set the category table, which enables Phillip to do soft-backchaining and soft-unification.
+    You can currently use one of the following.
+
+    * `-c tab=null` :
+        Disables the function of the category table, as well as the former versions.
+	In default, this is selected.
 
 
 # Options for inference
@@ -101,3 +111,12 @@ This article supports Phillip version of `phil.2.51`.
 
 * `-T INT` :  
     Set timeout of inference.
+
+* `-H` :  
+    Adds the human readable hypothesis to output XML.
+    For example:
+    ```xml
+        <hypothesis>
+        (^ (banana-nn X3) (chimp-nn X2) (dobj E2 X3) (give-vb E2) (hungry-jj E1) (iobj E2 X2) (nsubj E1 E2) (nsubj E2 X1) (scientist-nn X1) (= _u1 _u2 _u3) (= _u0 _u4))
+	</hypothesis>
+    ```

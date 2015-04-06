@@ -1,5 +1,8 @@
 Welcome to the phillip wiki!
 
+This wiki is for Phillip of the version `phil.3.00`.
+
+
 # What's Phillip?
 
 Phillip is a first-ordered abductive reasoner for NLP written in C++.
