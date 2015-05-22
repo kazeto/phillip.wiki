@@ -1,16 +1,16 @@
 # Common options
 
-This article supports Phillip version of `phil.2.51`.  
+This article supports Phillip version of `phil.3.10`.
 `<PHILLIP>` in this article means the directory where Philip is installed.
 
 * `-m MODE` :  
     Set the execution mode.  
     You must choose one among following modes:
 
-    * `-m inference` :  
+    * `-m {inference, infer}` :  
         A mode to perform inference.
 
-    * `-m compile_kb` :  
+    * `-m {compile_kb, compile}` :  
         A mode to compile knowledge-base.
 
 * `-h` :  
@@ -72,6 +72,8 @@ This article supports Phillip version of `phil.2.51`.
         Disables the function of the category table, as well as the former versions.
 	In default, this is selected.
 
+    * `-c tab=basic` :  
+        Encodes axioms of categorical knowledge (e.g. `(=> (dog-nn x) (animal-nn x))`) into the category table.
 
 # Options for inference
 
@@ -101,17 +103,44 @@ This article supports Phillip version of `phil.2.51`.
         Components for optimizing ILP problems.
 
         * `-c sol=gurobi` :  
-            A component to optimize ILP problems with Gurobi optimizer 5.6.
+            A component to optimize ILP problems with Gurobi optimizer 6.0.
 
         * `-c sol=lpsolve` :  
             A component to optimize ILP problems with LP-Solve.5.5.
 
 * `-k PATH` :  
-    Set the prefix of path of compiled knowledge-base.
+    Sets the prefix of path of compiled knowledge-base.
+
+* `-o PATH` :  
+    Prints the solution hypothesis in XML format to the given file path.
+
+    * `-o lhs=PATH` :  
+        Prints the latent hypotheses set in XML format to the given file path.
+	(This option is mainly used for debug.)
+
+    * `-o ilp=PATH` :  
+        Prints the ILP problem in XML format to the given file path.
+	(This option is mainly used for debug.)
+	
+    * `-o sol=PATH` :  
+        Prints the solution of the ILP problem in XML format to the given file path.
+	(This option is mainly used for debug.)
 
 * `-T INT` :  
-    Set timeout of inference.
+    Sets timeout of inference in seconds.
 
+    * `-T lhs=INT` :
+        Sets timeout of latent hypotheses set generation in seconds.
+
+    * `-T ilp=INT` :
+        Sets timeout of ILP problem conversion in seconds.
+
+    * `-T sol=INT` :
+        Sets timeout of ILP problem optimization in seconds.
+
+* `-G` :
+    Forces to satisfy requirements.
+	
 * `-H` :  
     Adds the human readable hypothesis to output XML.
     For example:
