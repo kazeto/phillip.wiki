@@ -30,8 +30,8 @@ This article supports Phillip version of `phil.3.10`.
     Set a flag.  
     To know available flags, see [Parameters and Flags](./Parameters-and-Flags).
 
-* `-t INT` : 
-    Set the number of threads for parallelization.
+* `-t INT` :  
+    Set the number of threads for parallelization.  
     The number in default is 1.
     This option has been abolished from the version of `phil.3.10`.
 
@@ -40,8 +40,8 @@ This article supports Phillip version of `phil.3.10`.
     The value of verbosity must be from 0 to 5.
     The value in default is 0.
 
-* `-P INT` : 
-    Set the number of threads for parallelization.
+* `-P INT` :  
+    Set the number of threads for parallelization.  
     The number in default is 1.
     This option is available from the version of `phil.3.10`.
 
@@ -135,10 +135,10 @@ This article supports Phillip version of `phil.3.10`.
 	(This option is mainly used for debug.)
 
 * `-t NAME` :  
-    Specifies the name of observations to solve.
-    If `NAME` begins with `!`, Specifies the name of observations not to solve.
+    Specifies the name of observations to solve.  
+    If `NAME` begins with `!`, Specifies the name of observations not to solve.  
     For instance, using `-t hoo`, Phillip solves only the observation by the name of `hoo`.
-    On the other hand, using `-t !var`, Phillip solves all observations excluding one by the name of 'var'.
+    On the other hand, using `-t !var`, Phillip solves all observations excluding one by the name of 'var'.  
     This option is available from `phil.3.10`.
 	
 * `-T INT` :  
@@ -153,8 +153,8 @@ This article supports Phillip version of `phil.3.10`.
     * `-T sol=INT` :
         Sets timeout of ILP problem optimization in seconds.
 
-* `-G` :
-    Forces to satisfy requirements.
+* `-G` :  
+    Forces to satisfy requirements.  
     This option is available from `phil.3.10`.
 	
 * `-H` :  
