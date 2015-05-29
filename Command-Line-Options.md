@@ -33,12 +33,19 @@ This article supports Phillip version of `phil.3.10`.
 * `-t INT` : 
     Set the number of threads for parallelization.
     The number in default is 1.
+    This option has been abolished from the version of `phil.3.10`.
 
 * `-v INT` :  
     Set verbosity.  
     The value of verbosity must be from 0 to 5.
     The value in default is 0.
 
+* `-P INT` : 
+    Set the number of threads for parallelization.
+    The number in default is 1.
+    This option is available from the version of `phil.3.10`.
+
+    
 # Options for compile_kb
 
 * `-k PATH` :  
@@ -113,6 +120,7 @@ This article supports Phillip version of `phil.3.10`.
 
 * `-o PATH` :  
     Prints the solution hypothesis in XML format to the given file path.
+    This option is available from `phil.3.10`.
 
     * `-o lhs=PATH` :  
         Prints the latent hypotheses set in XML format to the given file path.
@@ -126,6 +134,13 @@ This article supports Phillip version of `phil.3.10`.
         Prints the solution of the ILP problem in XML format to the given file path.
 	(This option is mainly used for debug.)
 
+* `-t NAME` :  
+    Specifies the name of observations to solve.
+    If `NAME` begins with `!`, Specifies the name of observations not to solve.
+    For instance, using `-t hoo`, Phillip solves only the observation by the name of `hoo`.
+    On the other hand, using `-t !var`, Phillip solves all observations excluding one by the name of 'var'.
+    This option is available from `phil.3.10`.
+	
 * `-T INT` :  
     Sets timeout of inference in seconds.
 
@@ -140,6 +155,7 @@ This article supports Phillip version of `phil.3.10`.
 
 * `-G` :
     Forces to satisfy requirements.
+    This option is available from `phil.3.10`.
 	
 * `-H` :  
     Adds the human readable hypothesis to output XML.
