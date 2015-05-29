@@ -38,7 +38,7 @@ This article supports Phillip version of `phil.3.10`.
 * `-v INT` :  
     Set verbosity.  
     The value of verbosity must be from 0 to 5.
-    The value in default is 0.
+    The value in default is 1.
 
 * `-P INT` :  
     Set the number of threads for parallelization.  
