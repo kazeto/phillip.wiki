@@ -88,18 +88,26 @@ Since input can be given via STDIN, This command is equal to following one:
     $ cat kb.lisp | bin/phil -m compile -c dist=basic -c tab=null -k compiled -P 8
 ```
 
-To know the detail of command options, refer to [Command Option](./Command Option).
+To know the detail of command options, refer to [Command Line Options](./Command Line Options).
 
 
 ## 3. Run
 
 Using your observation and pre-compiled knowledge-base, let's run Phillip.
 
+On running, you must give three command options, `-c lhs=<NAME>`, `-c ilp=<NAME>` and `-c sol=<NAME>`.
+These options specify the movement of Phillip in inference;
+- `-c lhs`: specifies how to generate candidates of the solution hypothesis.
+- `-c ilp`: specifies how to convert candidate hypotheses into ILP problem.
+- `-c sol`: specified which to use for optimization of converted ILP problem.
+
 Here is an example of command:
 
 ```
     $ bin/phil -m infer -k compiled -c lhs=depth -c ilp=weighted -c sol=gurobi -P 8 -T 120 obs.lisp
 ```
+
+To know the detail of command options, refer to [Command Line Options](./Command Line Options).
 
 
 ## 4. Read outputs
