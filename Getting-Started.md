@@ -47,3 +47,61 @@ even if you use 64bit Windows, install ILP solvers for 32bit Windows.
 	- Add `gurobi60.lib` and `gurobi_c++mt2013.lib` to Additional Dependencies for Release Build.
 4. Build the solution.
 
+
+# Basic Usage
+
+## 1. Prepare Inputs
+At first, write your observation and knowledge base in LISP format.
+
+For example, let's consider following knowledge base and observation for coreference resolution task:
+
+- kb.lisp
+
+    ```lisp
+        (B (name kb01) (=> (steal-vb e1 x y) (criminal-jj e2 x)))
+        (B (name kb02) (=> (criminal-jj e1 x) (arrest-vb e2 y x)))
+    ```
+
+- obs.lisp
+
+    ```lisp
+        ; "Tom robbed jewels. Police arrested him."
+        (O (name obs01) (^ (steal-vb E1 Tom Jewel) (arrest-vb E2 Police he)))
+    ```
+
+To know the detail of their format, Refer [Input](./Input).
+
+## 2. Compile knowledge base
+
+Before inference, you have to compile your knowledge base to a binary database.
+This database is needed to make inference efficient.
+
+Here is an example of command:
+
+```
+    $ bin/phil -m compile -c dist=basic -c tab=null -k compiled -P 8 kb.lisp
+```
+
+Since input can be given via STDIN, This command is equal to following one:
+
+```
+    $ cat kb.lisp | bin/phil -m compile -c dist=basic -c tab=null -k compiled -P 8
+```
+
+To know the detail of command options, refer to [Command Option](./Command Option).
+
+
+## 3. Run
+
+Using your observation and pre-compiled knowledge-base, let's run Phillip.
+
+Here is an example of command:
+
+```
+    $ bin/phil -m infer -k compiled -c lhs=depth -c ilp=weighted -c sol=gurobi -P 8 -T 120 obs.lisp
+```
+
+
+## 4. Read outputs
+
+Phillip outputs results of abduction as XML-format.
